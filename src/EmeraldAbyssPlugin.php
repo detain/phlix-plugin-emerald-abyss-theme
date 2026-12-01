@@ -52,7 +52,7 @@ final class EmeraldAbyssPlugin implements LifecycleInterface, ThemeSourceInterfa
      *
      * The contract allows either a method name or a PHP callable per event
      * (`dev-stubs/LifecycleInterface.php:35` and the published
-     * `vendor/detain/phlix-shared/src/Plugin/LifecycleInterface.php:95`), so
+     * `vendor/detain/phlix-shared/src/Plugin/LifecycleInterface.php:96`), so
      * the phpdoc mirrors the full value type even though this map is always
      * empty.
      *
