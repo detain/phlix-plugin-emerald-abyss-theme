@@ -55,9 +55,20 @@ A deep oceanic ui-theme plugin for Phlix with teal accents.
 The five `--color-*` names from `phlix-tokens` `src/css/colors.css` this
 theme explicitly overrides, each mirroring its modern token byte-exactly —
 a tested law (`tests/TokenContrastTest.php`). The remaining `--color-*`
-names the SPA reads (`--color-error`, `--color-primary`, `--color-success`,
-`--color-warning`, `--color-info`) stay intentionally unset here and arrive
-inherited through `extends: midnight`.
+names the shipped SPA reads stay intentionally unset here and arrive
+inherited through `extends: midnight` — re-census 2026-12-04 at `phlix-ui`
+origin/master `14eb7ca8` (component-only: exact-form `var(--NAME)` reads in
+`phlix-ui`'s `src` tree, `*.vue` / `*.ts`, excluding the
+`deadColorTokens.test.ts` pin literals and the dev-only `swatches.html`
+page) finds seven of the seventeen with live readers:
+`--color-text-secondary` (8 sites), `--color-primary` (3 shipped-SPA
+photo-page sites, plus the dev-only swatch sheet), `--color-error-bg` (2),
+`--color-error` (2), and `--color-success`, `--color-warning`,
+`--color-info` (1 each). An earlier revision of this list carried only the
+five status names and treated `--color-primary` as dev-only — primary
+became a shipped-SPA read with the 2026-11-29 photo work, and
+`--color-text-secondary` / `--color-error-bg` were missing; the roster now
+is census-derived.
 
 | Token | Mirrors | Value |
 |-------|---------|-------|
