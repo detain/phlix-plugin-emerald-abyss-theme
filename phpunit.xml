@@ -9,7 +9,8 @@
          beStrictAboutCoverageMetadata="false"
          beStrictAboutOutputDuringTests="true"
          failOnRisky="true"
-         failOnWarning="true">
+         failOnWarning="true"
+         displayDetailsOnPhpunitNotices="true">
     <!-- STRICTER-THAN-REFERENCE POSTURE (srphp review m9, disclosed
          2026-10-30): executionOrder="depends,defects",
          beStrictAboutOutputDuringTests, failOnRisky and failOnWarning are
