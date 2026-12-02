@@ -56,7 +56,7 @@ The five `--color-*` names from `phlix-tokens` `src/css/colors.css` this
 theme explicitly overrides, each mirroring its modern token byte-exactly —
 a tested law (`tests/TokenContrastTest.php`). The remaining `--color-*`
 names the shipped SPA reads stay intentionally unset here and arrive
-inherited through `extends: midnight` — re-census 2026-12-04 at `phlix-ui`
+inherited through `extends: midnight` — re-census 2026-12-02 at `phlix-ui`
 origin/master `14eb7ca8` (component-only: exact-form `var(--NAME)` reads in
 `phlix-ui`'s `src` tree, `*.vue` / `*.ts`, excluding the
 `deadColorTokens.test.ts` pin literals and the dev-only `swatches.html`
