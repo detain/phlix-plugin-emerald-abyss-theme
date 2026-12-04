@@ -136,16 +136,24 @@ final class EmeraldAbyssPlugin implements LifecycleInterface, ThemeSourceInterfa
                     // re-verified WCAG 2.1 2026-10-30.
                     '--text-subtle' => '#679a86',
                     // Cured [S-themes-01] (retires the old house-exempt
-                    // carve-out): --text-faint is AA-bound ink, not exempt.
-                    // The ui paints it as hint copy on --bg/--surface and as
-                    // ::placeholder ink on --surface-2 plus the modal input
-                    // ground (--surface composited at 80 percent over
-                    // --surface-2); WCAG 1.4.3 grants placeholders no
-                    // exemption. The old '#3a574a' sat near 2.4:1 on the
-                    // raised bg; '#62937d' clears AA on every painted ground
-                    // (5.52 bg / 5.15 surface / 4.57 surface-2 / 5.04 modal
-                    // composite) and keeps the sea-green ramp strictly below
-                    // --text-subtle. Pinned in tests/TokenContrastTest.php.
+                    // carve-out in this theme's own law; evidence
+                    // corrected in fix1): the ui paints --text-faint
+                    // today as the --surface-2 command-palette
+                    // placeholder (phlix-ui CommandPalette.vue
+                    // .phlix-cmdk__input::placeholder - the real
+                    // surface-2 defect this cure fixes) and as IndexRail
+                    // empty-state ink on --bg. Hint rows and modal
+                    // inputs read --text-subtle today, and ui
+                    // tokens/contrast.test.ts still marks --text-faint
+                    // WCAG-exempt; the --surface, opaque --surface-2
+                    // and modal-composite pins are DEFENSIVE coverage
+                    // for the moment that law-sync lands. The old
+                    // '#3a574a' sat near 2.4:1 on the raised bg;
+                    // '#62937d' clears every asserted ground (5.52 bg /
+                    // 5.15 surface / 4.57 surface-2 / 5.06 modal
+                    // composite) and keeps the sea-green ramp strictly
+                    // below --text-subtle. Pinned in
+                    // tests/TokenContrastTest.php.
                     '--text-faint' => '#62937d',
                     // The darkest ink. Deliberately NOT tracked to the lifted
                     // floor: it sits ON accent fills (10.65:1 on --accent),
