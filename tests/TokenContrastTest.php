@@ -47,9 +47,9 @@ use RuntimeException;
  * here from the hexes themselves — no external fixture to drift. Ported from
  * the family reference cohort (arctic-jade/volcanic-ember shape) with the
  * L9-safe `(int) hexdec` cast; laws and grounds fitted to what THIS repo's
- * reviews actually set — the faint tier is a family-wide INFO, and the
- * high-contrast tier lives only in sample-theme's separate payload, so
- * neither is asserted here.
+ * reviews actually set - the faint tier is AA-bound hint/placeholder ink
+ * asserted in its own laws below [S-themes-01], while the high-contrast
+ * tier lives only in sample-theme's separate payload.
  */
 #[CoversClass(EmeraldAbyssPlugin::class)]
 final class TokenContrastTest extends TestCase
@@ -173,6 +173,76 @@ final class TokenContrastTest extends TestCase
                 $tokens['--accent'],
                 $ratio
             )
+        );
+    }
+
+    #[Test]
+    public function testTextFaintMeetsAaOnTheAuthPageAndCardGrounds(): void
+    {
+        // [S-themes-01] The ui paints --text-faint as visible hint/divider
+        // copy on the auth pages (phlix-ui LoginForm, SignupForm) and it is
+        // the footnote tier elsewhere - WCAG 1.4.3 has no decorative
+        // carve-out for ink that renders readable text. Bind AA on the two
+        // card/page grounds and keep the rung strictly dimmer than
+        // --text-subtle on every opaque ground (ramp order).
+        $tokens = $this->tokens();
+        $ink = $tokens['--text-faint'];
+        $subtle = $tokens['--text-subtle'];
+
+        foreach (['--bg', '--surface'] as $name) {
+            $ground = $tokens[$name];
+            $ratio = $this->contrastRatio($ink, $ground);
+            $this->assertGreaterThanOrEqual(
+                self::AA_TEXT_RATIO,
+                $ratio,
+                sprintf(
+                    '--text-faint %s on %s (%s) is %.2f:1 - below the 4.5:1 AA floor',
+                    $ink,
+                    $name,
+                    $ground,
+                    $ratio
+                )
+            );
+        }
+
+        foreach ($this->grounds() as $name => $ground) {
+            $this->assertGreaterThan(
+                $this->contrastRatio($ink, $ground),
+                $this->contrastRatio($subtle, $ground),
+                sprintf(
+                    '--text-faint must stay dimmer than --text-subtle on %s (ramp order)',
+                    $name
+                )
+            );
+        }
+    }
+
+    #[Test]
+    public function testTextFaintMeetsAaAsPlaceholderInkOnTheSurface2OverlayPanels(): void
+    {
+        // [S-themes-01] Placeholder ink on the overlay panels: the command
+        // palette binds --text-faint on --surface-2, and the sync-play
+        // modal inputs bind it on --surface composited at 80 percent over
+        // --surface-2. WCAG 1.4.3 grants placeholder text no exemption.
+        $tokens = $this->tokens();
+        $ink = $this->parseHex($tokens['--text-faint']);
+        $surface2 = $this->parseHex($tokens['--surface-2']);
+
+        $this->assertGreaterThanOrEqual(
+            self::AA_TEXT_RATIO,
+            $this->contrastRatioRgb($ink, $surface2),
+            '--text-faint on --surface-2 is below the 4.5:1 AA floor'
+        );
+
+        $surface = $this->parseHex($tokens['--surface']);
+        $modalGround = $this->compositeOver(
+            [$surface[0], $surface[1], $surface[2], 0.8],
+            $surface2
+        );
+        $this->assertGreaterThanOrEqual(
+            self::AA_TEXT_RATIO,
+            $this->contrastRatioRgb($ink, $modalGround),
+            '--text-faint on the modal input ground is below the 4.5:1 AA floor'
         );
     }
 

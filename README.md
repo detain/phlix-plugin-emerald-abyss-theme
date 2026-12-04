@@ -26,7 +26,7 @@ A deep oceanic ui-theme plugin for Phlix with teal accents.
 - **Text**: `#e8f5f0` - Primary text (bright mint white)
 - **Text Muted**: `#8fbcaa` - Secondary text
 - **Text Subtle**: `#679a86` - Tertiary text (>= 4.5:1 on bg/surface/surface-2 per R6.5b)
-- **Text Faint**: `#3a574a` - Disabled/hint text (placeholder tier, house-exempt from AA)
+- **Text Faint**: `#62937d` - Hint/placeholder ink - AA-bound on painted grounds (5.52:1 on --bg)
 - **Text On Accent**: `#030807` - Ink for text and icons that sit on accent fills
 
 #### Borders

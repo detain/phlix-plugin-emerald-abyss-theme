@@ -135,14 +135,18 @@ final class EmeraldAbyssPlugin implements LifecycleInterface, ThemeSourceInterfa
                     // 5.00/4.57:1 (bg/surf/s2/s3) on the 2026-10-30 lifted stack —
                     // re-verified WCAG 2.1 2026-10-30.
                     '--text-subtle' => '#679a86',
-                    // '#3a574a' lifts the placeholder/disabled tier from
-                    // 2.19:1 (its old '#334d42' on the old bg) to 2.43:1 on
-                    // the raised bg — above midnight's own faint (#463d33,
-                    // 1.98:1 on #000). House-exempt from AA (phlix-ui/
-                    // src/tokens/contrast.test.ts), so no law pins it;
-                    // raised because abyss "doubled down" on the family's
-                    // weakest dark-tier.
-                    '--text-faint' => '#3a574a',
+                    // Cured [S-themes-01] (retires the old house-exempt
+                    // carve-out): --text-faint is AA-bound ink, not exempt.
+                    // The ui paints it as hint copy on --bg/--surface and as
+                    // ::placeholder ink on --surface-2 plus the modal input
+                    // ground (--surface composited at 80 percent over
+                    // --surface-2); WCAG 1.4.3 grants placeholders no
+                    // exemption. The old '#3a574a' sat near 2.4:1 on the
+                    // raised bg; '#62937d' clears AA on every painted ground
+                    // (5.52 bg / 5.15 surface / 4.57 surface-2 / 5.04 modal
+                    // composite) and keeps the sea-green ramp strictly below
+                    // --text-subtle. Pinned in tests/TokenContrastTest.php.
+                    '--text-faint' => '#62937d',
                     // The darkest ink. Deliberately NOT tracked to the lifted
                     // floor: it sits ON accent fills (10.65:1 on --accent),
                     // where absolute depth is the point.
