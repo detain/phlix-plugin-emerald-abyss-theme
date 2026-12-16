@@ -182,7 +182,7 @@ final class EmeraldAbyssPluginTest extends TestCase
     public function testNoThemeSetsADeadColorAliasToken(): void
     {
         foreach ($this->plugin->providedThemes() as $payload) {
-            $id = (string) ($payload['id'] ?? '?');
+            $id = self::payloadString($payload['id'] ?? '?');
             $tokens = (array) ($payload['tokens'] ?? []);
 
             foreach (self::DEAD_ALIASES as $dead) {
@@ -220,7 +220,7 @@ final class EmeraldAbyssPluginTest extends TestCase
         $tokenValues = [];
         $allValues = [];
         foreach ($this->plugin->providedThemes() as $payload) {
-            $id = (string) ($payload['id'] ?? '?');
+            $id = self::payloadString($payload['id'] ?? '?');
             $this->assertStringContainsString(
                 $id,
                 $readme,
@@ -228,7 +228,7 @@ final class EmeraldAbyssPluginTest extends TestCase
             );
             foreach ((array) ($payload['tokens'] ?? []) as $key => $value) {
                 $token = strtolower((string) $key);
-                $colour = strtolower((string) $value);
+                $colour = strtolower(self::payloadString($value));
                 $tokenValues[$token][$colour] = true;
                 $allValues[$colour] = true;
             }
@@ -358,5 +358,23 @@ final class EmeraldAbyssPluginTest extends TestCase
                 . ' (18): silently dropping palette values is what this'
                 . ' guard exists to catch.'
         );
+    }
+
+    /**
+     * Type-safe scalar stringifier for payload-derived assertion context.
+     *
+     * PHPStan 2.4.0 (carried by the 2026-12-16 "updated libs" lock bump)
+     * convicts `(string)` casts on mixed (cast.string). The theme payloads
+     * carry literal strings, so a non-scalar here can only mean payload
+     * drift - reported by type name instead of crashing the cast. Replaces
+     * the three mixed casts convicted on this repo's tests/ analysis path.
+     */
+    private static function payloadString(mixed $value): string
+    {
+        if (is_string($value)) {
+            return $value;
+        }
+
+        return is_scalar($value) ? (string) $value : get_debug_type($value);
     }
 }
