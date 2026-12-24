@@ -182,7 +182,7 @@ PSR-12 coding standard over `src/`, `tests/`, `dev-stubs/`, and `scripts/`:
 composer phpcs
 ```
 
-CI (`.github/workflows/test.yml`) runs all three checks on PHP `8.3`, `8.4` and `8.5`, and uploads coverage to Codacy from the `8.3` leg. A dedicated Security Audit job additionally checks the committed lock (runtime and development dependencies) via `scripts/security-audit-check.php`.
+CI (`.github/workflows/test.yml`) runs all three checks on PHP `8.3`, `8.4` and `8.5`. A dedicated Security Audit job additionally checks the committed lock (runtime and development dependencies) via `scripts/security-audit-check.php`.
 
 ## License
 
