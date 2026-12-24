@@ -82,7 +82,10 @@ inherited through `extends: midnight` — re-census 2026-12-02 at `phlix-ui`
 origin/master `14eb7ca8` (component-only: exact-form `var(--NAME)` reads in
 `phlix-ui`'s `src` tree, `*.vue` / `*.ts`, excluding the
 `deadColorTokens.test.ts` pin literals and the dev-only `swatches.html`
-page) finds seven of the seventeen with live readers:
+page) finds seven of the 18 names now unset (17 before `--color-muted`
+joined the declaration via phlix-tokens v0.2.4, adopted by the server
+2026-12-12 at `fe194e39` — forwarded by `phlix-ui`'s `themeTokens.ts`, read
+by no shipped component) with live readers:
 `--color-text-secondary` (8 sites), `--color-primary` (3 shipped-SPA
 photo-page sites, plus the dev-only swatch sheet), `--color-error-bg` (2),
 `--color-error` (2), and `--color-success`, `--color-warning`,
@@ -124,6 +127,30 @@ The supported route is the official plugin catalog — this repo is listed in
 2. Open **Admin → Plugins** (`/app/admin/plugins`).
 3. Find **Emerald Abyss Theme** in the catalog and press **Install**.
 
+## After installing: enable, then select
+
+**Installing this plugin changes nothing on its own.** The install step only
+stages the code under `var/plugins/`. Two further steps follow, and each one is
+a deliberate gate rather than a bug — this is the estate's install ≠ enable
+law (documented for the whole family in the
+[`phlix-plugin-sample-theme`](https://github.com/detain/phlix-plugin-sample-theme)
+README):
+
+1. **An admin enables it.** Enabling is what registers the theme: the loader's
+   `enable()` hands this plugin's entry class to the theme registry precisely
+   because it implements `Phlix\Theming\ThemeSourceInterface`. Flip the plugin's
+   switch in **Admin → Plugins**, or from the `phlix-server` install directory:
+
+   ```bash
+   php bin/phlix plugin:enable phlix-plugin-emerald-abyss-theme
+   ```
+
+2. **Each member selects it.** An enabled theme is *offered*, never *forced*.
+   Every member who wants the look picks **Emerald Abyss** in their own theme
+   settings; members who chose something else keep what they had.
+
+Disabling the plugin deregisters the theme ids it contributed.
+
 ## Requirements
 
 - PHP 8.3+
@@ -155,7 +182,7 @@ PSR-12 coding standard over `src/`, `tests/`, `dev-stubs/`, and `scripts/`:
 composer phpcs
 ```
 
-CI (`.github/workflows/test.yml`) runs all three checks on PHP `8.3` and `8.4`, and uploads coverage to Codacy from the `8.3` leg. A dedicated Security Audit job additionally checks the committed lock (runtime and development dependencies) via `scripts/security-audit-check.php`.
+CI (`.github/workflows/test.yml`) runs all three checks on PHP `8.3`, `8.4` and `8.5`, and uploads coverage to Codacy from the `8.3` leg. A dedicated Security Audit job additionally checks the committed lock (runtime and development dependencies) via `scripts/security-audit-check.php`.
 
 ## License
 

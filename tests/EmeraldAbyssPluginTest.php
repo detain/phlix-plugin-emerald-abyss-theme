@@ -153,8 +153,8 @@ final class EmeraldAbyssPluginTest extends TestCase
     /**
      * [S-themes-19, finding phlix-themes-024] The ten `--color-*` aliases with
      * zero `var()` consumers in the shipped SPA, per the 2026-12-02 re-census
-     * at phlix-ui `14eb7ca8` that split the S228 thirteen into ten dead and
-     * three re-livened names. The live trio — `--color-primary`,
+     * at phlix-ui `14eb7ca8` that split the S228 13-name roster into ten
+     * dead and three re-livened names. The live trio — `--color-primary`,
      * `--color-text-secondary` and `--color-error-bg` — gained consumers and is
      * deliberately NOT listed; ported from the sample reference law
      * (SampleThemePluginTest::DEAD_ALIASES). Setting a dead alias is a no-op
