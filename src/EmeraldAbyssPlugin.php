@@ -51,8 +51,9 @@ final class EmeraldAbyssPlugin implements LifecycleInterface, ThemeSourceInterfa
      * A theme plugin subscribes to no events.
      *
      * The contract allows either a method name or a PHP callable per event
-     * (`dev-stubs/LifecycleInterface.php:35` and the published
-     * `vendor/detain/phlix-shared/src/Plugin/LifecycleInterface.php:96`), so
+     * (`LifecycleInterface::subscribedEvents()` in both the local
+     * `dev-stubs/LifecycleInterface.php` and the published
+     * `vendor/detain/phlix-shared/src/Plugin/LifecycleInterface.php`), so
      * the phpdoc mirrors the full value type even though this map is always
      * empty.
      *
@@ -175,7 +176,9 @@ final class EmeraldAbyssPlugin implements LifecycleInterface, ThemeSourceInterfa
                     // old alpha was HALF the midnight base (0.24; sample
                     // 0.22, arctic 0.18), leaving the "Teal ambient glow"
                     // the README advertises (README.md:38) effectively absent
-                    // at TV distance. 0.18 = the family's ratified floor.
+                    // at TV distance. 0.18 was the lift's target — the
+                    // family's ratified floor at the time; jade and
+                    // volcanic-ember still ship 0.12 as of 2026-12-23.
                     '--grain-opacity' => '0.035',
                     '--vignette' => 'rgba(0, 0, 0, 0.65)',
                     '--ambient' => 'rgba(45, 212, 168, 0.18)',
